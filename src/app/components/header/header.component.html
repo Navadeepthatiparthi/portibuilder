@@ -1,0 +1,37 @@
+<header class="sticky top-0 z-50 bg-white/95 backdrop-blur-sm border-b border-gray-100">
+  <div class="w-full px-6 lg:px-8">
+    <div class="flex items-center justify-between h-16">
+      <div class="flex items-center">
+        <h1 class="text-2xl font-pacifico text-primary">PortfolioCraft</h1>
+      </div>
+      <nav class="hidden md:flex items-center space-x-8">
+        <a (click)="scrollTo('templates')" class="text-gray-700 hover:text-primary transition-colors cursor-pointer">Templates</a>
+        <a (click)="scrollTo('examples')" class="text-gray-700 hover:text-primary transition-colors cursor-pointer">Examples</a>
+        <a (click)="scrollTo('pricing')" class="text-gray-700 hover:text-primary transition-colors cursor-pointer">Pricing</a>
+        <div id="auth-section">
+          <button *ngIf="!userName" (click)="openAuthModal()" class="px-6 py-2 text-primary border border-primary rounded-button hover:bg-primary hover:text-white transition-colors whitespace-nowrap">Sign In</button>
+          <div *ngIf="userName" class="flex items-center gap-3">
+            <span class="text-gray-700 font-medium">Welcome, {{ userName }}!</span>
+            <button (click)="signOut()" class="px-4 py-2 text-sm text-gray-600 hover:text-primary transition-colors">Sign Out</button>
+          </div>
+        </div>
+      </nav>
+      <button (click)="toggleMobileMenu()" class="md:hidden w-8 h-8 flex items-center justify-center" title="Toggle mobile menu">
+        <i class="ri-menu-line text-xl"></i>
+      </button>
+    </div>
+    <!-- Mobile Menu -->
+    <div *ngIf="isMobileMenuOpen" class="md:hidden py-4 border-t border-gray-100">
+      <nav class="flex flex-col space-y-4">
+        <a (click)="scrollTo('templates')" class="text-gray-700 hover:text-primary transition-colors cursor-pointer">Templates</a>
+        <a (click)="scrollTo('examples')" class="text-gray-700 hover:text-primary transition-colors cursor-pointer">Examples</a>
+        <a (click)="scrollTo('pricing')" class="text-gray-700 hover:text-primary transition-colors cursor-pointer">Pricing</a>
+        <button *ngIf="!userName" (click)="openAuthModal()" class="px-6 py-2 text-primary border border-primary rounded-button hover:bg-primary hover:text-white transition-colors">Sign In</button>
+        <div *ngIf="userName" class="flex items-center gap-3">
+          <span class="text-gray-700 font-medium">Welcome, {{ userName }}!</span>
+          <button (click)="signOut()" class="px-4 py-2 text-sm text-gray-600 hover:text-primary transition-colors">Sign Out</button>
+        </div>
+      </nav>
+    </div>
+  </div>
+</header>

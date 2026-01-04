@@ -1,0 +1,41 @@
+<section id="pricing" class="py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8">
+        <div class="text-center mb-16">
+            <h2 class="text-4xl font-bold text-gray-900 mb-4">
+                Simple, Transparent Pricing
+            </h2>
+            <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                Start free and upgrade when you're ready to go professional
+            </p>
+        </div>
+        <div class="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+            <div *ngFor="let plan of pricingPlans"
+                [ngClass]="plan.isPopular ? 'bg-primary p-8 rounded-xl text-white relative' : 'bg-gray-50 p-8 rounded-xl border border-gray-200'">
+                <div *ngIf="plan.isPopular" class="absolute -top-4 left-1/2 transform -translate-x-1/2">
+                    <span class="bg-yellow-400 text-gray-900 px-4 py-1 rounded-full text-sm font-semibold">Most
+                        Popular</span>
+                </div>
+                <div class="text-center mb-8">
+                    <h3 class="text-2xl font-bold mb-2" [ngClass]="plan.isPopular ? 'text-white' : 'text-gray-900'">
+                        {{plan.name}}</h3>
+                    <div class="text-4xl font-bold mb-4" [ngClass]="plan.isPopular ? 'text-white' : 'text-gray-900'">
+                        ₹{{plan.price}}<span *ngIf="plan.period" class="text-lg font-normal"
+                            [ngClass]="plan.isPopular ? 'text-white' : 'text-gray-900'">{{plan.period}}</span>
+                    </div>
+                    <p [ngClass]="plan.isPopular ? 'text-blue-100' : 'text-gray-600'">{{plan.description}}</p>
+                </div>
+                <ul class="space-y-4 mb-8">
+                    <li *ngFor="let feature of plan.features" class="flex items-center gap-3"
+                        [ngClass]="!feature.included && !plan.isPopular ? 'text-gray-400' : ''">
+                        <i
+                            [ngClass]="feature.included ? (plan.isPopular ? 'ri-check-line text-green-400' : 'ri-check-line text-green-600') : 'ri-close-line'"></i>
+                        <span>{{feature.text}}</span>
+                    </li>
+                </ul>
+                <button [ngClass]="plan.buttonClass">
+                    {{plan.buttonText}}
+                </button>
+            </div>
+        </div>
+    </div>
+</section>

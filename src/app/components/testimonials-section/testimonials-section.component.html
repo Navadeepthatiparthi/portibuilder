@@ -1,0 +1,30 @@
+<section id="examples" class="py-20 bg-gray-50">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8">
+        <div class="text-center mb-16">
+            <h2 class="text-4xl font-bold text-gray-900 mb-4">
+                Success Stories
+            </h2>
+            <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                See how students and freshers landed their dream jobs with portfolios built on PortfolioCraft
+            </p>
+        </div>
+        <div class="grid md:grid-cols-3 gap-8">
+            <div *ngFor="let testimonial of testimonials"
+                class="bg-white p-8 rounded-xl shadow-sm border border-gray-100">
+                <div class="flex items-center gap-4 mb-6">
+                    <img [src]="testimonial.image" [alt]="testimonial.name" class="w-12 h-12 rounded-full object-cover">
+                    <div>
+                        <h4 class="font-semibold text-gray-900">{{testimonial.name}}</h4>
+                        <p class="text-sm text-gray-600">{{testimonial.role}} at {{testimonial.company}}</p>
+                    </div>
+                </div>
+                <p class="text-gray-600 mb-4">
+                    {{testimonial.message}}
+                </p>
+                <div class="flex text-yellow-400">
+                    <i *ngFor="let star of getStarArray(testimonial.rating)" class="ri-star-fill"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
